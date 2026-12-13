@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA VI: Excellent Mod — Мерси Студия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff2d78; --cyan:#19e3ff; --violet:#7b2dff; --amber:#ffb02d;
+  --dark:#0a0616; --dark2:#140a2e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--dark);
+  color:#fff;
+  font-family:'Rubik',sans-serif;
+  overflow-x:hidden;
+}
+::selection{background:var(--pink);color:#fff}
+
+/* ---------- АНИМИРОВАННОЕ НЕБО ---------- */
+.sky{
+  position:fixed;inset:0;z-index:-2;
+  background:linear-gradient(180deg,#05030f 0%,#1a0733 30%,#4a0f4e 55%,#b3256a 75%,#ff6b35 92%,#ffc257 100%);
+  animation:skyPulse 12s ease-in-out infinite alternate;
+}
+@keyframes skyPulse{
+  0%{filter:hue-rotate(0deg) saturate(1)}
+  100%{filter:hue-rotate(-25deg) saturate(1.25)}
+}
+.sun{
+  position:fixed;z-index:-1;
+  left:50%;top:52%;transform:translate(-50%,-50%);
+  width:min(58vmin,460px);height:min(58vmin,460px);
+  border-radius:50%;
+  background:linear-gradient(180deg,#ffe14d 0%,#ff9a3d 45%,#ff2d78 100%);
+  box-shadow:0 0 120px 40px rgba(255,80,120,.45),0 0 260px 80px rgba(255,45,120,.25);
+}
+.sun::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-linear-gradient(180deg,transparent 0 26px,var(--dark) 26px 34px);
+  -webkit-mask:linear-gradient(180deg,transparent 55%,#000 55%);
+          mask:linear-gradient(180deg,transparent 55%,#000 55%);
+  animation:sunStripes 6s linear infinite;
+}
+@keyframes sunStripes{from{background-position:0 0}to{background-position:0 60px}}
+.grid-floor{
+  position:fixed;left:50%;bottom:-6vh;z-index:-1;
+  width:240vw;height:46vh;transform:translateX(-50%) perspective(420px) rotateX(62deg);
+  background:
+    repeating-linear-gradient(90deg,rgba(255,45,120,.55) 0 2px,transparent 2px 90px),
+    repeating-linear-gradient(0deg,rgba(25,227,255,.5) 0 2px,transparent 2px 90px);
+  background-size:90px 90px,90px 90px;
+  transform-origin:top;
+  animation:gridRun 2.4s linear infinite;
+  -webkit-mask:linear-gradient(180deg,transparent 0%,#000 30%);
+          mask:linear-gradient(180deg,transparent 0%,#000 30%);
+}
+@keyframes gridRun{from{background-position:0 0,0 0}to{background-position:0 90px,0 90px}}
+.stars{position:fixed;inset:0 0 60% 0;z-index:-2;opacity:.8}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+
+/* ---------- SKYLINE ---------- */
+.skyline{position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:-1;pointer-events:none}
+.skyline svg{width:100%;height:100%;display:block}
+.skyline .b{fill:#0d0720}
+.skyline .w{fill:#19e3ff;opacity:.85;animation:winFlick 4s infinite}
+.skyline .w2{fill:#ff2d78;opacity:.8;animation:winFlick 5s .7s infinite}
+@keyframes winFlick{0%,100%{opacity:.85}50%{opacity:.35}}
+
+/* ---------- HEADER ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 5vw;
+  background:rgba(10,6,22,.55);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,45,120,.35);
+}
+.logo{font-family:'Unbounded';font-weight:900;font-size:1.05rem;letter-spacing:.06em;display:flex;gap:10px;align-items:center}
+.logo .vi{
+  color:var(--pink);text-shadow:0 0 18px var(--pink),0 0 40px rgba(255,45,120,.6);
+}
+nav a{
+  color:#e8dcff;text-decoration:none;font-size:.92rem;margin-left:26px;position:relative;transition:.25s;
+}
+nav a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--cyan);transition:.25s;box-shadow:0 0 10px var(--cyan)}
+nav a:hover{color:#fff}nav a:hover::after{width:100%}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:120px 6vw 60px;position:relative;
+}
+.hero .tag{
+  font-size:.8rem;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan);
+  text-shadow:0 0 14px var(--cyan);margin-bottom:22px;
+  animation:fadeUp 1s .1s both;
+}
+.hero h1{
+  font-family:'Unbounded';font-weight:900;line-height:.95;
+  font-size:clamp(3rem,11vw,8.5rem);
+  animation:fadeUp 1s .25s both;
+}
+.hero h1 span{
+  background:linear-gradient(92deg,var(--amber) 5%,var(--pink) 45%,var(--violet) 80%,var(--cyan));
+  background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite;
+  filter:drop-shadow(0 0 26px rgba(255,45,120,.55));
+}
+@keyframes shine{to{background-position:250% 0}}
+.hero p.sub{
+  max-width:640px;margin-top:26px;font-size:clamp(1rem,2.2vw,1.25rem);color:#f3e9ff;font-weight:300;
+  animation:fadeUp 1s .45s both;
+}
+.hero .cta-row{display:flex;gap:18px;margin-top:44px;flex-wrap:wrap;justify-content:center;animation:fadeUp 1s .65s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+.btn{
+  --c:var(--pink);
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:'Unbounded';font-weight:600;font-size:1rem;
+  padding:18px 38px;border-radius:60px;border:none;cursor:pointer;
+  color:#fff;text-decoration:none;
+  background:linear-gradient(92deg,var(--c),var(--violet));
+  box-shadow:0 0 0 0 rgba(255,45,120,.6),0 8px 30px rgba(123,45,255,.45);
+  transition:transform .2s, box-shadow .3s;position:relative;overflow:hidden;
+}
+.btn::before{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-20deg);animation:sweep 3.2s infinite;
+}
+@keyframes sweep{0%{left:-80%}60%,100%{left:130%}}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 24px 4px rgba(255,45,120,.7),0 12px 44px rgba(123,45,255,.55)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{--c:var(--cyan);background:transparent;border:2px solid var(--cyan);color:var(--cyan);box-shadow:0 0 16px rgba(25,227,255,.35),inset 0 0 16px rgba(25,227,255,.15)}
+.btn.ghost::before{display:none}
+.btn.ghost:hover{background:rgba(25,227,255,.1);box-shadow:0 0 28px rgba(25,227,255,.55)}
+
+.scroll-hint{position:absolute;bottom:26px;color:#ffd9ec;font-size:.8rem;letter-spacing:.3em;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ---------- SECTIONS ---------- */
+main{position:relative;background:linear-gradient(180deg,rgba(10,6,22,0) 0,var(--dark) 12%)}
+section{padding:96px 6vw;max-width:1150px;margin:0 auto}
+.sec-tag{color:var(--cyan);letter-spacing:.35em;text-transform:uppercase;font-size:.78rem;margin-bottom:14px;text-shadow:0 0 12px var(--cyan)}
+h2{font-family:'Unbounded';font-weight:800;font-size:clamp(1.7rem,4.5vw,2.8rem);margin-bottom:34px;line-height:1.15}
+h2 em{font-style:normal;color:var(--pink);text-shadow:0 0 22px rgba(255,45,120,.6)}
+
+.card{
+  background:linear-gradient(160deg,rgba(20,10,46,.85),rgba(10,6,22,.9));
+  border:1px solid rgba(255,45,120,.28);
+  border-radius:22px;padding:34px;margin-bottom:26px;
+  backdrop-filter:blur(8px);position:relative;overflow:hidden;
+  transition:.3s;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--amber),var(--pink),var(--violet),var(--cyan));
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,45,120,.6);box-shadow:0 18px 50px rgba(255,45,120,.18)}
+.card h3{font-family:'Unbounded';font-size:1.15rem;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.card h3 .ic{font-size:1.5rem;filter:drop-shadow(0 0 10px rgba(25,227,255,.8))}
+.card p,.card li{color:#d9cdee;line-height:1.75;font-weight:300}
+.card ul{padding-left:20px}
+.card li{margin:8px 0}
+.card b{color:#fff;font-weight:500}
+.k{color:var(--cyan);font-weight:500}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.step{background:rgba(20,10,46,.7);border:1px solid rgba(123,45,255,.35);border-radius:18px;padding:26px}
+.step .num{
+  font-family:'Unbounded';font-weight:900;font-size:2.2rem;margin-bottom:10px;
+  background:linear-gradient(120deg,var(--amber),var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.step h4{font-family:'Unbounded';font-size:1rem;margin-bottom:10px}
+.step p{color:#d9cdee;font-weight:300;line-height:1.65;font-size:.95rem}
+
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.feat{
+  background:rgba(20,10,46,.65);border:1px solid rgba(25,227,255,.25);border-radius:18px;padding:24px;
+  transition:.3s;
+}
+.feat:hover{border-color:var(--cyan);box-shadow:0 12px 40px rgba(25,227,255,.15);transform:translateY(-3px)}
+.feat .ic{font-size:1.8rem;margin-bottom:12px;display:inline-block;filter:drop-shadow(0 0 12px var(--cyan))}
+.feat h4{font-family:'Unbounded';font-size:.98rem;margin-bottom:8px}
+.feat p{font-size:.92rem;color:#c9bde4;line-height:1.6;font-weight:300}
+
+.warn{
+  border:1px solid rgba(255,176,45,.5);border-radius:18px;padding:24px;
+  background:rgba(255,176,45,.07);
+}
+.warn h3{color:var(--amber);font-family:'Unbounded';font-size:1.05rem;margin-bottom:10px}
+.warn p,.warn li{color:#ffe6bf;font-weight:300;line-height:1.7}
+
+/* ---------- DOWNLOAD ---------- */
+#download{
+  text-align:center;
+  padding:110px 6vw;
+}
+#download h2{margin-bottom:16px}
+#download .dl-box{
+  display:inline-block;margin-top:30px;padding:46px 56px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(123,45,255,.18),rgba(255,45,120,.14));
+  border:1px solid rgba(255,45,120,.5);
+  box-shadow:0 0 60px rgba(255,45,120,.25),inset 0 0 40px rgba(123,45,255,.1);
+}
+#download .apk{font-family:'Unbounded';font-size:1.05rem;color:var(--cyan);margin-top:18px;text-shadow:0 0 14px var(--cyan)}
+#download small{display:block;margin-top:16px;color:#b9a8d9;font-weight:300}
+.dl-btn{font-size:1.15rem;padding:22px 46px}
+
+footer{
+  text-align:center;padding:50px 6vw;border-top:1px solid rgba(255,45,120,.25);
+  color:#9d8cc4;font-size:.88rem;font-weight:300;line-height:1.9;
+}
+footer .mersey{color:#fff;font-family:'Unbounded';font-weight:600}
+
+@media (max-width:640px){
+  nav a{margin-left:14px;font-size:.8rem}
+  #download .dl-box{padding:32px 22px}
+  .btn{padding:16px 28px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<div class="sky"></div><div class="sun"></div>
+<div class="stars" id="stars"></div>
+<div class="skyline">
+<svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+  <g class="b">
+    <rect x="0" y="180" width="70" height="140"/><rect x="80" y="120" width="90" height="200"/>
+    <rect x="185" y="200" width="60" height="120"/><rect x="255" y="90" width="110" height="230"/>
+    <rect x="375" y="150" width="75" height="170"/><rect x="465" y="60" width="95" height="260"/>
+    <rect x="575" y="170" width="65" height="150"/><rect x="655" y="110" width="100" height="210"/>
+    <rect x="770" y="40" width="85" height="280"/><rect x="870" y="140" width="70" height="180"/>
+    <rect x="955" y="80" width="105" height="240"/><rect x="1075" y="190" width="60" height="130"/>
+    <rect x="1150" y="100" width="95" height="220"/><rect x="1260" y="160" width="70" height="160"/>
+    <rect x="1345" y="70" width="95" height="250"/>
+  </g>
+  <g class="w">
+    <rect x="95" y="135" width="10" height="10"/><rect x="120" y="135" width="10" height="10"/>
+    <rect x="95" y="160" width="10" height="10"/><rect x="145" y="185" width="10" height="10"/>
+    <rect x="270" y="105" width="10" height="10"/><rect x="300" y="105" width="10" height="10"/>
+    <rect x="270" y="135" width="10" height="10"/><rect x="330" y="160" width="10" height="10"/>
+    <rect x="480" y="75" width="10" height="10"/><rect x="510" y="100" width="10" height="10"/>
+    <rect x="480" y="130" width="10" height="10"/><rect x="535" y="130" width="10" height="10"/>
+    <rect x="785" y="55" width="10" height="10"/><rect x="815" y="85" width="10" height="10"/>
+    <rect x="785" y="115" width="10" height="10"/><rect x="830" y="145" width="10" height="10"/>
+    <rect x="970" y="95" width="10" height="10"/><rect x="1000" y="125" width="10" height="10"/>
+    <rect x="970" y="155" width="10" height="10"/><rect x="1035" y="125" width="10" height="10"/>
+    <rect x="1165" y="115" width="10" height="10"/><rect x="1195" y="145" width="10" height="10"/>
+    <rect x="1360" y="85" width="10" height="10"/><rect x="1390" y="115" width="10" height="10"/>
+  </g>
+  <g class="w2">
+    <rect x="270" y="200" width="10" height="10"/><rect x="330" y="230" width="10" height="10"/>
+    <rect x="480" y="200" width="10" height="10"/><rect x="535" y="260" width="10" height="10"/>
+    <rect x="785" y="200" width="10" height="10"/><rect x="830" y="260" width="10" height="10"/>
+    <rect x="970" y="230" width="10" height="10"/><rect x="1165" y="200" width="10" height="10"/>
+    <rect x="1360" y="200" width="10" height="10"/>
+  </g>
+</svg>
+</div>
+
+<header>
+  <div class="logo">GTA&nbsp;VI&nbsp;<span class="vi">EX</span>&nbsp;MOD</div>
+  <nav>
+    <a href="#about">Что это</a>
+    <a href="#why">Зачем</a>
+    <a href="#how">Как сделано</a>
+    <a href="#download">Скачать</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">Mersey Studio представляет</div>
+  <h1>GTA VI<br><span>EXCELLENT MOD</span></h1>
+  <p class="sub">Фанатский мобильный мод от Мерси Студии — большой город, полиция, миссии, песочница и магазин персонажей. Прямо в APK, прямо на твоём телефоне.</p>
+  <div class="cta-row">
+    <a class="btn" href="https://github.com/mersey-studios/GTA-VI-Excellent-mod/releases" target="_blank" rel="noopener">⬇ Скачать APK</a>
+    <a class="btn ghost" href="#about">Узнать больше</a>
+  </div>
+  <div class="scroll-hint">▼ вниз ▼</div>
+</div>
+
+<main>
+<section id="about">
+  <div class="sec-tag">// что это</div>
+  <h2>Что такое <em>GTA VI: Excellent Mod</em>?</h2>
+  <div class="card">
+    <p><b>GTA VI: Excellent Mod</b> — это фанатский мобильный мод, вдохновлённый вселенной Grand Theft Auto. Мы, <span class="k">Мерси Студия</span>, собрали собственную игру про большой город, где есть всё, что мы любим в GTA: свободная песочница, погони с полицией, миссии, угон машин и выбор персонажей — от <b>Люси</b> и <b>Джейсона</b> до легенд прошлых частей.</p>
+    <ul>
+      <li><b>Гигантский неоновый город</b> — кварталы, небоскрёбы, ночная подсветка окон и уличные фонари.</li>
+      <li><b>Полиция и звёзды розыска</b> — грабь, стреляй, уходи от копов, как в оригинальной GTA.</li>
+      <li><b>Оружие</b> — кулаки, пистолет и узи с бесконечными патронами в песочнице.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="why">
+  <div class="sec-tag">// зачем</div>
+  <h2>Зачем мы это <em>сделали</em></h2>
+  <div class="feat-grid">
+    <div class="feat"><span class="ic">🕹️</span><h4>Играть можно сразу</h4><p>Не нужен мощный ПК — мод работает на обычном Android-телефоне, управление заточено под сенсорный экран.</p></div>
+    <div class="feat"><span class="ic">🌆</span><h4>GTA-вайб без ожидания</h4><p>Пока все ждут официальную GTA VI на консолях — у тебя уже есть свой кусок Vice City в кармане.</p></div>
+    <div class="feat"><span class="ic">🛠️</span><h4>Сделано игроком для игроков</h4><p>Мы делали мод для себя и сможем — значит, всё настраивается: язык, качество, управление и даже чит-коды.</p></div>
+    <div class="feat"><span class="ic">⭐</span><h4>Полностью бесплатный</h4><p>Никаких подписок и встроенных покупок. Скачал — и играешь.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="sec-tag">// как это сделано</div>
+  <h2>Как это <em>сделано</em></h2>
+  <div class="card">
+    <p>Технически мод — это <span class="k">самописный игровой движок на HTML5 Canvas</span>, упакованный в Android-приложение. Никаких сторонних ассетов: весь город, персонажи и эффекты рисуются кодом в реальном времени.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="num">01</div><h4>Псевдо-3D рендер</h4><p>Дома рисуются объёмными гранями с проекцией, чем дальше объект — тем он меньше и темнее. Так из 2D получается эффект 3D-города.</p></div>
+    <div class="step"><div class="num">02</div><h4>Генерация города</h4><p>Кварталы, дороги, парки, озёра и здания создаются алгоритмом — город каждый раз собран из правил, а не нарисован вручную.</p></div>
+    <div class="step"><div class="num">03</div><h4>ИИ копов и трафик</h4><p>Патрули ищут игрока по звёздам розыска, машины ездят по дорогам и поворачивают на перекрёстках, пешеходы разбегаются от выстрелов.</p></div>
+    <div class="step"><div class="num">04</div><h4>Упаковка в APK</h4><p>Игровой код оборачивается в Android-приложение с WebView-движком — получается один файл, который ставится как обычная игра.</p></div>
+  </div>
+  <div class="card" style="margin-top:26px">
+    <ul>
+      <li><b>Языки:</b> 50 языков интерфейса — от русского и английского до казахского, турецкого, японского и китайского.</li>
+      <li><b>Настройки:</b> качество графики LOW/MED/HIGH/ULTRA, раскладка и размер джойстика, ночной режим.</li>
+      <li><b>Чит-коды:</b> GODMODE, RICHBOY, ARSENAL, TURBO и другие — прямо из настроек.</li>
+    </ul>
+  </div>
+  <div class="warn">
+    <h3>⚠️ Важно знать</h3>
+    <p>GTA VI: Excellent Mod — <b>неофициальный фанатский проект</b>. Grand Theft Auto — торговая марка Rockstar Games, и мы не связаны с Rockstar. Это самостоятельная игра, вдохновлённая серией. Устанавливай APK только из нашего официального репозитория и с включённой установкой из неизвестных источников на своём устройстве.</p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="sec-tag">// скачать</div>
+  <h2>Готов покорить <em>Vice City</em>?</h2>
+  <p style="color:#d9cdee;font-weight:300;max-width:560px;margin:0 auto">Последняя сборка живёт в нашем GitHub-репозитории. Нажми кнопку — попадёшь на страницу релизов, там самый свежий APK.</p>
+  <div class="dl-box">
+    <a class="btn dl-btn" href="https://github.com/mersey-studios/GTA-VI-Excellent-mod/releases" target="_blank" rel="noopener">⬇ Скачать GTA.VI-Excellent.mod.apk</a>
+    <div class="apk">GTA.VI-Excellent.mod.apk</div>
+    <small>Android 7.0+ · ~5 МБ · бесплатно · без регистрации</small>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="mersey">MERSEY STUDIO</div>
+  Фанатский проект. Не аффилирован с Rockstar Games.<br>
+  Grand Theft Auto™ — товарный знак Take-Two Interactive / Rockstar Games.
+</footer>
+
+<script>
+// звёзды на небе
+const st=document.getElementById('stars');
+for(let i=0;i<90;i++){
+  const s=document.createElement('i');
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*40+'vh';
+  s.style.animationDelay=Math.random()*3+'s';
+  s.style.transform='scale('+(0.5+Math.random()*1.5)+')';
+  st.appendChild(s);
+}
+</script>
+</body>
+</html>
